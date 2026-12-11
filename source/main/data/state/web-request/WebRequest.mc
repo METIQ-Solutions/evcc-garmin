@@ -9,6 +9,13 @@ typedef WebRequestCallback as interface {
     function onStateUpdate() as Void;
 };
 
+// The data type of Communications.makeWebRequest callbacks.
+// Since SDK 9.3, the compiler requires the callback parameter type to match
+// the expected parameter type of makeWebRequest exactly. That union contains
+// ByteArray, so it must be part of the callback signature. This means the
+// type check requires SDK 9.3 or newer.
+typedef WebResponseData as Dictionary or String or PersistedContent.Iterator or ByteArray or Null;
+
 // The state request manages the HTTP request to the evcc instance.
 
 // - It has a makeRequest function for making a request
@@ -217,7 +224,7 @@ class WebRequest {
     // For some reason this function shows scope errors when compiling
     // with SDK >= 8.2. Therefore we disable the scope check.
     (:typecheck([disableGlanceCheck]))
-    public function onReceive( responseCode as Number, data as Dictionary<String,Object?> or String or PersistedContent.Iterator or Null ) as Void {
+    public function onReceive( responseCode as Number, data as WebResponseData ) as Void {
         // Logger.debug("WebRequest: onReceive site=" + _siteIndex );
         _hasCurrentState = true;
         _error = false; _errorMessage = ""; _errorCode = "";
@@ -225,9 +232,12 @@ class WebRequest {
         try {
             if( responseCode == 200 ) {
                 if( data instanceof Dictionary ) {
-                    _stateStore.setState( data );
-                } else {
+                    _stateStore.setState( data as JsonObject );
+                } else if( data instanceof String ) {
                     _errorMessage = "Unexpected response: " + data;
+                    _error = true;
+                } else {
+                    _errorMessage = "Unexpected response: content is not a JSON object";
                     _error = true;
                 }
             // To mask temporary errors because of instable connections, we report

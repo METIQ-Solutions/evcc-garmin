@@ -1,0 +1,181 @@
+{
+  "battery": {
+    "power": 0,
+    "soc": 23
+  },
+  "forecast": {
+    "solar": {
+      "dayAfterTomorrow": {
+        "energy": 10552.546000749999
+      },
+      "scale": 0.5790800799930441,
+      "today": {
+        "energy": 8953.513612064586
+      },
+      "tomorrow": {
+        "energy": 14431.687411500001
+      }
+    }
+  },
+  "grid": {
+    "power": 212
+  },
+  "homePower": 568,
+  "loadpoints": [
+    {
+      "chargePower": 0,
+      "chargerFeatureHeating": false,
+      "chargerFeatureIntegratedDevice": false,
+      "charging": false,
+      "connected": true,
+      "mode": "smart",
+      "phasesActive": 3,
+      "title": "Carport",
+      "vehicleSoc": 27,
+      "vehicleTitle": "ID.Buzz"
+    },
+    {
+      "chargePower": 0,
+      "chargerFeatureHeating": false,
+      "chargerFeatureIntegratedDevice": false,
+      "charging": false,
+      "connected": true,
+      "mode": "smart",
+      "phasesActive": 3,
+      "title": "Garage North",
+      "vehicleSoc": 41,
+      "vehicleTitle": "Tesla Model 3"
+    },
+    {
+      "chargePower": 0,
+      "chargerFeatureHeating": false,
+      "chargerFeatureIntegratedDevice": false,
+      "charging": false,
+      "connected": true,
+      "mode": "smart",
+      "phasesActive": 3,
+      "title": "Garage South",
+      "vehicleSoc": 53,
+      "vehicleTitle": "BMW i4"
+    },
+    {
+      "chargePower": 0,
+      "chargerFeatureHeating": false,
+      "chargerFeatureIntegratedDevice": false,
+      "charging": false,
+      "connected": true,
+      "mode": "smart",
+      "phasesActive": 3,
+      "title": "Driveway",
+      "vehicleSoc": 64,
+      "vehicleTitle": "ID.4"
+    },
+    {
+      "chargePower": 0,
+      "chargerFeatureHeating": false,
+      "chargerFeatureIntegratedDevice": false,
+      "charging": false,
+      "connected": true,
+      "mode": "smart",
+      "phasesActive": 3,
+      "title": "Carport East",
+      "vehicleSoc": 76,
+      "vehicleTitle": "Hyundai Ioniq 5"
+    },
+    {
+      "chargePower": 0,
+      "chargerFeatureHeating": false,
+      "chargerFeatureIntegratedDevice": false,
+      "charging": false,
+      "connected": true,
+      "mode": "smart",
+      "phasesActive": 3,
+      "title": "Carport West",
+      "vehicleSoc": 88,
+      "vehicleTitle": "Kia EV6"
+    },
+    {
+      "chargePower": 0,
+      "chargerFeatureHeating": false,
+      "chargerFeatureIntegratedDevice": false,
+      "charging": false,
+      "connected": true,
+      "mode": "smart",
+      "phasesActive": 3,
+      "title": "Workshop",
+      "vehicleSoc": 35,
+      "vehicleTitle": "Mercedes EQB"
+    },
+    {
+      "chargePower": 0,
+      "chargerFeatureHeating": false,
+      "chargerFeatureIntegratedDevice": false,
+      "charging": false,
+      "connected": true,
+      "mode": "smart",
+      "phasesActive": 3,
+      "title": "Garden",
+      "vehicleSoc": 58,
+      "vehicleTitle": "Renault Megane E-Tech"
+    },
+    {
+      "chargePower": 0,
+      "chargerFeatureHeating": false,
+      "chargerFeatureIntegratedDevice": false,
+      "charging": false,
+      "connected": true,
+      "mode": "smart",
+      "phasesActive": 3,
+      "title": "Guest Parking",
+      "vehicleSoc": 92,
+      "vehicleTitle": "Volvo EX30"
+    }
+  ],
+  "pvPower": 356,
+  "siteTitle": "KOG",
+  "smartCostAvailable": false,
+  "statistics": {
+    "30d": {
+      "solarPercentage": 16.84827663170835
+    },
+    "365d": {
+      "solarPercentage": 43.34770254847664
+    },
+    "thisYear": {
+      "solarPercentage": 46.14039630963562
+    },
+    "total": {
+      "solarPercentage": 50.850740563244585
+    }
+  },
+  "tariffGrid": 0.285,
+  "vehicles": {
+    "db:12": {
+      "title": "ID.Buzz"
+    },
+    "db:120": {
+      "title": "Tesla Model 3"
+    },
+    "db:121": {
+      "title": "BMW i4"
+    },
+    "db:122": {
+      "title": "Hyundai Ioniq 5"
+    },
+    "db:123": {
+      "title": "Kia EV6"
+    },
+    "db:124": {
+      "title": "Mercedes EQB"
+    },
+    "db:125": {
+      "title": "Renault Megane E-Tech"
+    },
+    "db:126": {
+      "title": "Volvo EX30"
+    },
+    "db:13": {
+      "title": "ID.4"
+    }
+  }
+}

@@ -276,9 +276,10 @@ class WebRequest {
     // Unregister a callback
     public function unregisterCallback( callback as WebRequestCallback ) as Void {
         // Logger.debug( "WebRequest: unregistering callback" );
-        if( ! _callbacks.remove( callback ) ) {
-            throw new InvalidValueException( "WebRequest: unregistering callback failed." );
-        }
+        // Not being registered is not an error, for example if the view has
+        // been registered with a different request or has been disposed twice.
+        // In that case the removal is simply a no-op.
+        _callbacks.remove( callback );
     }
 
 }

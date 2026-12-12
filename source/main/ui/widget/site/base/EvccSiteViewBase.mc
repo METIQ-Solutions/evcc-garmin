@@ -121,10 +121,22 @@ class EvccSiteViewBase extends WatchUi.View {
     public function getLowerLevelViews() as SiteViewCarousel { return _lowerLevelViews; }
     public function showSelectIndicator() as Boolean { return _lowerLevelViews.size() > 0; }
 
+    // Returns the entry of the carousel this view belongs to.
+    // The page index may be out of bounds temporarily: a view that is created
+    // while the carousel is being re-assembled gets its final index assigned
+    // only when it is added, and views that have been removed from the
+    // carousel may still receive state updates before they are disposed.
+    private function getCarouselItem() as SiteViewCarouselItem? {
+        if( _pageIndex < 0 || _pageIndex >= _sameLevelViews.size() ) {
+            return null;
+        }
+        return _sameLevelViews[_pageIndex];
+    }
+
     // Variants of this view
     private var _variantIndex as Number = 0;
     public function getVariantCount() as Number {
-        var view = _sameLevelViews[_pageIndex];
+        var view = getCarouselItem();
         if( view instanceof Array ) {
             return view.size();
         } else {
@@ -132,7 +144,7 @@ class EvccSiteViewBase extends WatchUi.View {
         }
     }
     public function getVariantIndex() as Number { return _variantIndex; }
-    public function showVariantIndicator() as Boolean { return _sameLevelViews[_pageIndex] instanceof Array; }
+    public function showVariantIndicator() as Boolean { return getCarouselItem() instanceof Array; }
     
     // Definition of the content area, see ContentArea further above for details
     private var _ca as ContentArea = new ContentArea();
@@ -202,7 +214,14 @@ class EvccSiteViewBase extends WatchUi.View {
     private var _isDisposed as Boolean = false;
     public function dispose() as Void { 
         // Logger.debug( "EvccSiteViewBase.dispose" );
+        if( _isDisposed ) {
+            return;
+        }
         getWebRequest().unregisterCallback( self );
+        // Tasks already queued for this view must not be executed anymore.
+        // They would prepare the shell of a view that is not part of the
+        // carousel anymore, which can fail when accessing the carousel.
+        removeTasks();
         _isDisposed = true;
         /*
         if( _isActiveView ) {

@@ -106,6 +106,10 @@ class DetailViewManager {
         options[:views] = _detailViewTarget[0];
         options[:parentView] = _detailViewTarget[1];
         options[:siteIndex] = _mainView.getSiteIndex();
+        // The view is appended to the list of detail views, so this is the
+        // index it will receive. It is set already here, so that the view can
+        // be prepared before it has been added to the list.
+        options[:pageIndex] = _detailViewTarget[0].size();
 
         // Instantiate the detail view
         var view = new viewClass( options ) as EvccSiteViewBase;
@@ -182,6 +186,14 @@ class DetailViewManager {
                     }
                 }
             } else {
+                // The views have already been removed from the carousel, but
+                // they are still registered as callbacks for state updates.
+                // They need to be disposed so they do not render anymore.
+                if( _gridPriceForecastView != null ) {
+                    for( var i = 0; i < _gridPriceForecastView.size(); i++ ) {
+                        _gridPriceForecastView[i].dispose();
+                    }
+                }
                 _gridPriceForecastView = null;
             }
 

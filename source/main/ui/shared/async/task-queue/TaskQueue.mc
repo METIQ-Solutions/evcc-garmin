@@ -110,7 +110,8 @@ class TaskQueue {
     // Function to remove all tasks associated with an exception handler
     public function removeByTaskExceptionState( eh as TaskExceptionState ) as Void {
         // Logger.debug( "TaskQueue: removing tasks by error handler" );
-        for( var i = 0; i < _tasks.size(); i++ ) {
+        // Iterate backwards, since removing an entry shifts all following ones
+        for( var i = _tasks.size() - 1; i >= 0; i-- ) {
             if( _tasks[i].getTaskExceptionState() == eh ) {
                 _tasks.remove( _tasks[i] );
             }            

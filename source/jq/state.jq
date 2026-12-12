@@ -83,6 +83,34 @@ def grid_avg_between($grid; $from; $to):
     ]
     | avg;
 
+# Normalizes both supported solar forecast formats to a list of
+# daily energies, starting with today:
+# [{"energy":...}, ...]
+#
+# New format:
+# {"scale":..., "days":[{"ts":..., "energy":...}, ...]}
+#
+# Legacy format:
+# {"scale":..., "today":{"energy":...}, "tomorrow":{"energy":...},
+#  "dayAfterTomorrow":{"energy":...}}
+#
+# Days without data are skipped, and the list is limited to the
+# number of days the app can display
+def normalize_solar:
+    [
+        (
+            if (.days | type) == "array" then
+                .days[]
+            else
+                .today, .tomorrow, .dayAfterTomorrow
+            end
+        )
+        | select(type == "object" and .energy != null)
+        | {
+            energy: .energy
+        }
+    ][0:4];
+
 # Outputs the local date for the given Unix timestamp
 def local_day($timestamp):
     $timestamp
@@ -231,20 +259,25 @@ def price_period($grid; $slots; $mode; $from):
             else
                 null
             end,
-        solar: (
-            $data.forecast.solar
-            | {
-                scale,
-                today: {
-                    energy: .today.energy
-                },
-                tomorrow: {
-                    energy: .tomorrow.energy
-                },
-                dayAfterTomorrow: {
-                    energy: .dayAfterTomorrow.energy
-                }
-            }
+        solarDetails: (
+            # The solar details are located in "solarDetails" from the
+            # new format onwards, and in "solar" in the legacy format
+            # where "solar" still holds the details instead of the
+            # timeseries
+            ($data.forecast.solarDetails // $data.forecast.solar) as $solar
+            | if ($solar | type) == "object" then
+                ($solar | normalize_solar) as $days
+                | if ($days | length) > 0 then
+                    {
+                        scale: $solar.scale,
+                        days: $days
+                    }
+                  else
+                    null
+                  end
+              else
+                null
+              end
         )
     },
 

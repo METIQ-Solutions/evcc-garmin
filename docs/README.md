@@ -207,7 +207,7 @@ The example above shows a group of integrated devices with two load points.
 
 #### Solar Forecast View
 
-The solar forecast displays the remaining energy for today, tomorrow, and partially for the day after tomorrow. Since data is available for a 48-hour period, the forecast for the day after tomorrow includes values up to the current time.
+The solar forecast displays the energy for each available forecast day, starting with the remaining energy for today. The first two days are labelled "TDAY" (today) and "TMRW" (tomorrow), the following days are labelled with the short code of the corresponding weekday. Up to four days are displayed; if evcc provides fewer forecast days, only those are shown.
 
 <table class="layoutTable">
   <tr>

@@ -23,7 +23,7 @@ import Toybox.Time;
     public static const SITETITLE = "siteTitle";
     private const LOADPOINTS = "loadpoints";
     private const FORECAST = "forecast";
-    private const FORECAST_SOLAR = "solar";
+    private const FORECAST_SOLAR_DETAILS = "solarDetails";
     private const FORECAST_GRID = "grid";
     private const STATISTICS = "statistics";
     private const TARIFF_GRID = "tariffGrid";
@@ -226,7 +226,7 @@ import Toybox.Time;
 
         var forecast = result.getJsonObjectOrNull( FORECAST );
         if( forecast != null ) {
-            var solarForecast = forecast.getJsonObjectOrNull( FORECAST_SOLAR );
+            var solarForecast = forecast.getJsonObjectOrNull( FORECAST_SOLAR_DETAILS );
             if( solarForecast != null) {
                 _solarForecast = new SolarForecast( solarForecast );
             }

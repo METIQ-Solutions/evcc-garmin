@@ -8,21 +8,26 @@ import Toybox.Lang;
 // Class to represent the solar forecast
 (:glance) 
 class SolarForecast {
-    private const FORECAST_DAYS = [ "today", "tomorrow", "dayAfterTomorrow" ];
+    private const FORECAST_DAYS = "days";
     private const FORECAST_ENERGY = "energy";
     private const FORECAST_SCALE = "scale";
 
     private var _scale as Float;
     function getScale() as Float { return _scale; }
-    
-    private var _energy as Array<Float> = new Array<Float>[FORECAST_DAYS.size()];
+
+    // Energy per forecast day in Wh, starting with today.
+    // The number of entries follows the forecast horizon.
+    private var _energy as Array<Float> = new Array<Float>[0];
     function getEnergy() as Array<Float> { return _energy; }
 
     function initialize( solarForecast as JsonAdapter ) {
         var scale = solarForecast.getFloatOrNull( FORECAST_SCALE );
         _scale = scale != null ? scale : 1.0;
-        for( var i = 0; i < FORECAST_DAYS.size(); i++ ) {
-            _energy[i] = solarForecast.getJsonObject( FORECAST_DAYS[i] ).getFloat( FORECAST_ENERGY );
+        var days = solarForecast.getArrayOrNull( FORECAST_DAYS );
+        if( days != null ) {
+            for( var i = 0; i < days.size(); i++ ) {
+                _energy.add( days[i].getFloat( FORECAST_ENERGY ) );
+            }
         }
     }
 }

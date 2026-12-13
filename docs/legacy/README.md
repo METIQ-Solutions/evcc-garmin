@@ -1,10 +1,6 @@
-This user manual describes the legacy version of evccg, a Garmin wearable app that displays data from [evcc](https://evcc.io), an open-source solution for solar-powered EV charging.
+This user manual covers evccg, a Garmin wearable app that displays data from [evcc](https://evcc.io), an open-source software solution for solar-powered EV charging.
 
-The legacy version is intended for older device generations such as Fenix 6 and 6 Pro, Forerunner 745 and 945, and Vivoactive 3 and 4.
-
-> Note: This manual reflects the state before the legacy branch was created. As a result, it may still reference newer devices. The legacy app is no longer available for those devices. For supported devices, refer to the current user manual [here](../).
-
-Click [here](https://apps.garmin.com/apps/8bde22e8-7b1a-4b0d-88c7-7fb84baa15f5) to visit the legacy app’s page in the Garmin Connect IQ Store.
+Click [here](https://apps.garmin.com/apps/2bc2ba9d-b117-4cdf-8fa7-078c1ac90ab0) to visit the app’s page in the Garmin Connect IQ Store.
 
 > Note: Before installing the app, refer to the [Connectivity](#connectivity) section below to ensure you have everything required for the app to connect to your evcc instance.
 
@@ -151,7 +147,7 @@ Beyond the main view, additional detail views are available:
 
 #### Forecast View
 
-The forecast displays the remaining energy for today, tomorrow, and partially for the day after tomorrow. Since data is available for a 48-hour period, the forecast for the day after tomorrow includes values up to the current time.
+The forecast displays the energy for each available forecast day, starting with the remaining energy for today. The first two days are labelled "tday" (today) and "tmrw" (tomorrow), the third day is labelled with the short code of the corresponding weekday. Up to three days are displayed; if evcc provides fewer forecast days, only those are shown.
 
 <table class="layoutTable">
   <tr>
@@ -319,47 +315,15 @@ The table below lists supported devices along with their capabilities. Click on 
 | fenix6pro          | Tiny              | 1                       | Yes                              | Static           |                                                                                    |
 | fenix6spro         | Tiny              | 1                       | Yes                              | Static           |                                                                                    |
 | fenix6xpro         | Tiny              | 1                       | Yes                              | Static           |                                                                                    |
-| fenix7             | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix7s            | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix7x            | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| epix2pro42mm       | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| epix2pro47mm       | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| epix2pro51mm       | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix7pro          | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix7pronowifi    | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix7spro         | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix7xpro         | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix7xpronowifi   | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix843mm         | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix847mm         | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix8solar47mm    | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix8solar51mm    | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fenix8pro47mm      | Full              | 5                       | Yes                              | Vector           |                                                                                    |
+| fr645              | -              | 5                       | Yes                              | Static&#8209;Opt           |                                                                                    |
 | fr745              | Tiny              | 1                       | Yes                              | Static           |                                                                                    |
 | fr945              | Tiny              | 1                       | Yes                              | Static           |                                                                                    |
 | fr945lte           | Tiny              | 1                       | Yes                              | Static           |                                                                                    |
-| fr955              | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fr165              | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fr165m             | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fr265              | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fr265s             | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fr965              | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| fr970              | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| venu2              | Full              | 5                       | Yes                              | Static&#8209;Opt |                                                                                    |
-| venu2plus          | Full              | 5                       | Yes                              | Static&#8209;Opt |                                                                                    |
-| venu2s             | Full              | 5                       | Yes                              | Static&#8209;Opt |                                                                                    |
-| venu3              | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| venu3s             | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| venux1             | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| venu441mm          | Full              | 5                       | Yes                              | Vector           |                                                                                    |
-| venu445mm          | Full              | 5                       | Yes                              | Vector           |                                                                                    |
 | vivoactive3        | -                 | 1                       | No                               | Static           | May not work with large sites (memory limit)                                       |
 | vivoactive3m       | -                 | 5                       | Yes                              | Static           |                                                                                    |
 | vivoactive3mlte    | -                 | 5                       | Yes                              | Static           | May not work with large sites (cpu limit)                                          |
 | vivoactive4        | -                 | 5                       | Yes                              | Static           |                                                                                    |
-| vivoactive4s       | -                 | 5                       | Yes                              | Sbtatic           |                                                                                    |
-| vivoactive5        | Full              | 5                       | Yes                              | Static&#8209;Opt |                                                                                    |
-| vivoactive6        | Full              | 5                       | Yes                              | Vector           |                                                                                    |
+| vivoactive4s       | -                 | 5                       | Yes                              | Static           |                                                                                    |
 
 ## Max Sites
 
@@ -415,7 +379,9 @@ You can get help by posting in [this thread](https://github.com/evcc-io/evcc/dis
 
 | Version | Changes |
 |--------:|-------------|
-| **v1.4.4** | Fixed an issue where the battery status was no longer displayed due to a breaking change in evcc 0.301.0. [ticket #129](https://github.com/METIQ-Solutions/evcc-garmin/issues/129)<br>Added support for the newly released Fenix 8 Pro, Forerunner 970, and Venu 4 models [ticket #131](https://github.com/METIQ-Solutions/evcc-garmin/issues/131)<br>Updated to Garmin Connect IQ SDK 8.4.1. [ticket #130](https://github.com/METIQ-Solutions/evcc-garmin/issues/130)
+| **v1.4.6** | Adapted to breaking changes in the solar forecast API. [ticket #198](https://github.com/METIQ-Solutions/evcc-garmin/issues/198)<br>Upgraded to Connect IQ SDK 9.3.1 [ticket #199](https://github.com/METIQ-Solutions/evcc-garmin/issues/199)
+| **v1.4.5** | Added support for Forerunner 645 Music. [ticket #175](https://github.com/METIQ-Solutions/evcc-garmin/issues/175)<br>Upgraded to Connect IQ SDK 9.1.0 [ticket #176](https://github.com/METIQ-Solutions/evcc-garmin/issues/176)
+| **v1.4.4** | Fixed an issue where the battery status was no longer displayed due to a breaking change in evcc 0.301.0. [ticket #129](https://github.com/METIQ-Solutions/evcc-garmin/issues/129)<br>Added support for the newly released Fenix 8 Pro, Forerunner 970, and Venu 4 models. [ticket #131](https://github.com/METIQ-Solutions/evcc-garmin/issues/131)<br>Updated to Garmin Connect IQ SDK 8.4.1. [ticket #130](https://github.com/METIQ-Solutions/evcc-garmin/issues/130)
 | **v1.4.3** | Added support for the newly released Venu X1 [ticket #128](https://github.com/METIQ-Solutions/evcc-garmin/issues/128)<br>Updated to handle an upcoming breaking change in the evcc REST API [ticket #127](https://github.com/METIQ-Solutions/evcc-garmin/issues/127)
 | **v1.4.2.1** | Fixed an issue where the state did not persist correctly, causing a "Loading" message to appear when opening the widget [ticket #126](https://github.com/METIQ-Solutions/evcc-garmin/issues/126)
 | **v1.4.2** | Improved performance of glance rendering [ticket #109](https://github.com/METIQ-Solutions/evcc-garmin/issues/109)<br>Enhanced support for integrated devices [ticket #113](https://github.com/METIQ-Solutions/evcc-garmin/issues/113)<br>Fixed an issue with the statistics JSON that could cause the app to crash [ticket #112](https://github.com/METIQ-Solutions/evcc-garmin/issues/112)

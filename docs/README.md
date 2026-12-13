@@ -451,6 +451,7 @@ You can get help by posting in [this thread](https://github.com/evcc-io/evcc/dis
 
 | Version | Changes |
 |--------:|-------------|
+| **v2.0.10** | Added support for Garmin Enduro 4 and MARQ 3 models [ticket #201](https://github.com/METIQ-Solutions/evcc-garmin/issues/201)<br>Updated to Garmin Connect IQ SDK 9.3.1 [ticket #200](https://github.com/METIQ-Solutions/evcc-garmin/issues/200)
 | **v2.0.9** | Added support for breaking changes in the solar forecast API [ticket #190](https://github.com/METIQ-Solutions/evcc-garmin/issues/190)<br>Fixed a crash that could occur when the number of views changes [ticket #196](https://github.com/METIQ-Solutions/evcc-garmin/issues/196)<br>Updated to Garmin Connect IQ SDK 9.3.0 [ticket #188](https://github.com/METIQ-Solutions/evcc-garmin/issues/188)
 | **v2.0.8** | Removed left padding from glances on newer watches to better align with the native UI design [ticket #187](https://github.com/METIQ-Solutions/evcc-garmin/issues/187)
 | **v2.0.7** | Added support for Fenix 9 and Fenix 9 Pro models [ticket #185](https://github.com/METIQ-Solutions/evcc-garmin/issues/185)

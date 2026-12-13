@@ -111,6 +111,7 @@ descentmk351mm.resourcePath = $(epix2pro51mm.resourcePath)
 
 # Enduro series
 enduro3.resourcePath = $(resourceBase);$(resourceDrawables)/enduro3
+enduro4.resourcePath = $(resourceBase);$(resourceDrawables)/enduro4
 
 # Epix series
 epix2.resourcePath = $(resourceBase);$(resourceDrawables)/epix2
@@ -199,6 +200,7 @@ instinctcrossoveramoled.excludeAnnotations = $(fontsStaticOptimized);$(screenRou
 # MARQ series
 marq2.resourcePath = $(epix2pro42mm.resourcePath)
 marq2aviator.resourcePath = $(epix2pro42mm.resourcePath)
+marq3.resourcePath = $(resourceBase);$(resourceDrawables)/marq3
 
 # Venu series
 venu2.resourcePath = $(resourceBase);$(resourceDrawables)/venu2

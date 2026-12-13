@@ -557,6 +557,8 @@ Below is an additional reference for developers, showing the Connect IQ (CIQ) AP
 | fenix9pro51mm        | 6.0.3         |
 | fenix9prosolar47mm   | 6.0.3         |
 | fenix9prosolar51mm   | 6.0.3         |
+| enduro4              | 6.0.3         |
+| marq3                | 6.0.3         |
 | fr955                | 5.1.0         |
 | fr165                | 5.1.0         |
 | fr165m               | 5.1.0         |

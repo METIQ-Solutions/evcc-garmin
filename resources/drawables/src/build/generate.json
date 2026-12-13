@@ -55,6 +55,17 @@
             "icon_micro":"20",
             "icon_glance":"26"
         },
+        "enduro4":{
+            "fontMode":"vector",
+            "logo_flash":"40",
+            "logo_evcc":"14",
+            "icon_medium":"36",
+            "icon_small":"32",
+            "icon_tiny":"28",
+            "icon_xtiny":"24",
+            "icon_micro":"20",
+            "icon_glance":"26"
+        },
         "epix2":{
             "fontMode":"vector",
             "logo_flash":"60",
@@ -340,6 +351,17 @@
             "icon_xtiny":"26",
             "icon_micro":"26",
             "icon_glance":"37"
+        },
+        "marq3":{
+            "fontMode":"vector",
+            "logo_flash":"65",
+            "logo_evcc":"26",
+            "icon_medium":"59",
+            "icon_small":"53",
+            "icon_tiny":"46",
+            "icon_xtiny":"40",
+            "icon_micro":"33",
+            "icon_glance":"42"
         },
         "venu2":{
             "fontMode":"static-opt",

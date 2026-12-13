@@ -349,6 +349,7 @@ The table below lists supported devices along with their capabilities. Click on 
 | descentmk343mm          | Vector           |       |
 | descentmk351mm          | Vector           |       |
 | enduro3                 | Vector           |       |
+| enduro4                 | Vector           |       |
 | epix2                   | Vector           |       |
 | epix2pro42mm            | Vector           |       |
 | epix2pro47mm            | Vector           |       |
@@ -392,6 +393,7 @@ The table below lists supported devices along with their capabilities. Click on 
 | instinctcrossoveramoled | Static&#8209;Opt |       |
 | marq2                   | Vector           |       |
 | marq2aviator            | Vector           |       |
+| marq3                   | Vector           |       |
 | venu2                   | Static&#8209;Opt |       |
 | venu2plus               | Static&#8209;Opt |       |
 | venu2s                  | Static&#8209;Opt |       |

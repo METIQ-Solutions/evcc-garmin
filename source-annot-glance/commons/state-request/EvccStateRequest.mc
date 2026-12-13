@@ -19,9 +19,23 @@ import Toybox.PersistedContent;
     (:exclForMemoryLow) 
     private const JQ_STATISTICS = 
         ",statistics:$data.statistics|map_values({solarPercentage})";
-   (:exclForMemoryLow) 
+
+    // The solar forecast is requested in the canonical format with a list of
+    // daily values. Both supported input formats are mapped to it: in the new
+    // format the days are in "solarDetails.days", in the legacy format the
+    // daily values are in "solar" (which then holds the details instead of
+    // the timeseries). Days without data are skipped, and the list is limited
+    // to the number of days the app can display.
+    (:exclForMemoryLow) 
     private const JQ_FORECAST = 
-        ",forecast:{solar:$data.forecast.solar|{scale,today:{energy:.today.energy},tomorrow:{energy:.tomorrow.energy},dayAfterTomorrow:{energy:.dayAfterTomorrow.energy}}}";
+        ",forecast:{solarDetails:(" +
+            "($data.forecast.solarDetails//$data.forecast.solar) as $s|" +
+            "if ($s|type)==\"object\" then " +
+                "[(if ($s.days|type)==\"array\" then $s.days[] else $s.today,$s.tomorrow,$s.dayAfterTomorrow end)" +
+                "|select(type==\"object\" and .energy!=null)|{energy:.energy}][0:3] as $d|" +
+                "if ($d|length)>0 then {scale:$s.scale,days:$d} else null end " +
+            "else null end" +
+        ")}";
     (:exclForMemoryLow)
     protected var JQ as String = JQ_BASE_OPENING + JQ_FORECAST + JQ_STATISTICS + JQ_BASE_CLOSING;
 

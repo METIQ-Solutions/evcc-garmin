@@ -147,7 +147,7 @@ Beyond the main view, additional detail views are available:
 
 #### Forecast View
 
-The forecast displays the remaining energy for today, tomorrow, and partially for the day after tomorrow. Since data is available for a 48-hour period, the forecast for the day after tomorrow includes values up to the current time.
+The forecast displays the energy for each available forecast day, starting with the remaining energy for today. The first two days are labelled "tday" (today) and "tmrw" (tomorrow), the third day is labelled with the short code of the corresponding weekday. Up to three days are displayed; if evcc provides fewer forecast days, only those are shown.
 
 <table class="layoutTable">
   <tr>

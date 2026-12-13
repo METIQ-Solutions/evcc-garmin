@@ -8,29 +8,38 @@ import Toybox.Lang;
 // Class to represent the solar forecast
 (:exclForMemoryLow) 
 class EvccSolarForecast {
+    // Maximum number of forecast days the app can display
+    private const MAX_DAYS = 3;
+
+    private const FORECAST_SOLAR_DETAILS = "solarDetails";
+    private const FORECAST_DAYS = "days";
+    private const FORECAST_ENERGY = "energy";
+    private const FORECAST_SCALE = "scale";
+
     private var _hasForecast as Boolean = false;
     function hasForecast() as Boolean { return _hasForecast; }
     private var _scale as Float?;
     function getScale() as Float { return _scale != null ? _scale : 1.0; }
-    
-    private var _energy as Array<Float> = new Array<Float>[3];
+
+    // Energy per forecast day in Wh, starting with today.
+    // Only days with data are included.
+    private var _energy as Array<Float> = new Array<Float>[0];
     function getEnergy() as Array<Float> { return _energy; }
 
-    private const FORECAST_SOLAR = "solar";
-    private const FORECAST_DAYS = [ "today", "tomorrow", "dayAfterTomorrow" ];
-    private const FORECAST_ENERGY = "energy";
-    private const FORECAST_SCALE = "scale";
-
     function initialize( forecast as JsonContainer ) {
-        var solar = forecast[FORECAST_SOLAR] as Dictionary?;
-        var energy = _energy as Array<Float?>;
-        if( solar != null ) {
-            _scale = solar[FORECAST_SCALE] as Float?;
-            for( var i = 0; i < FORECAST_DAYS.size(); i++ ) {
-                var day = solar[FORECAST_DAYS[i]] as Dictionary?;
-                if( day != null ) {
-                    energy[i] = day[FORECAST_ENERGY] as Float?;
-                    _hasForecast = _hasForecast || energy[i] != null;
+        var details = forecast[FORECAST_SOLAR_DETAILS] as JsonContainer?;
+        if( details == null ) {
+            return;
+        }
+        _scale = toFloatOrNull( details[FORECAST_SCALE] );
+        var days = details[FORECAST_DAYS] as Array?;
+        if( days != null ) {
+            for( var i = 0; i < days.size() && i < MAX_DAYS; i++ ) {
+                var day = days[i] as JsonContainer?;
+                var energy = day != null ? toFloatOrNull( day[FORECAST_ENERGY] ) : null;
+                if( energy != null ) {
+                    _energy.add( energy );
+                    _hasForecast = true;
                 }
             }
         }
@@ -38,19 +47,30 @@ class EvccSolarForecast {
 
     function serialize() as JsonContainer { 
         var forecast = {} as JsonContainer;
-        var energy = _energy as Array<Float?>;
         if( _hasForecast ) {
-            var solar = {} as JsonContainer;
-            solar[FORECAST_SCALE] = _scale;
-            for( var i = 0; i < FORECAST_DAYS.size(); i++ ) {
-                if( energy[i] != null ) {
-                    var day = {} as JsonContainer;
-                    day[FORECAST_ENERGY] = energy[i];
-                    solar[FORECAST_DAYS[i]] = day;
-                }
+            var days = new Array<JsonContainer>[0];
+            for( var i = 0; i < _energy.size(); i++ ) {
+                days.add( { FORECAST_ENERGY => _energy[i] } as JsonContainer );
             }
-            forecast.put( FORECAST_SOLAR, solar );
+            var details = {} as JsonContainer;
+            details[FORECAST_SCALE] = _scale;
+            details[FORECAST_DAYS] = days;
+            forecast.put( FORECAST_SOLAR_DETAILS, details );
         }
         return forecast;
+    }
+
+    // The numeric values in the JSON response may have different types:
+    // integral values are Numbers, decimals are Floats or Doubles.
+    // Values that are not numeric are treated as missing.
+    private function toFloatOrNull( value as Object? ) as Float? {
+        if( value instanceof Float ) {
+            return value as Float;
+        } else if( value instanceof Number ) {
+            return ( value as Number ).toFloat();
+        } else if( value instanceof Double ) {
+            return ( value as Double ).toFloat();
+        }
+        return null;
     }
 }

@@ -379,6 +379,7 @@ You can get help by posting in [this thread](https://github.com/evcc-io/evcc/dis
 
 | Version | Changes |
 |--------:|-------------|
+| **v1.4.6** | Adapted to breaking changes in the solar forecast API. [ticket #198](https://github.com/METIQ-Solutions/evcc-garmin/issues/198)<br>Upgraded to Connect IQ SDK 9.3.1 [ticket #199](https://github.com/METIQ-Solutions/evcc-garmin/issues/199)
 | **v1.4.5** | Added support for Forerunner 645 Music. [ticket #175](https://github.com/METIQ-Solutions/evcc-garmin/issues/175)<br>Upgraded to Connect IQ SDK 9.1.0 [ticket #176](https://github.com/METIQ-Solutions/evcc-garmin/issues/176)
 | **v1.4.4** | Fixed an issue where the battery status was no longer displayed due to a breaking change in evcc 0.301.0. [ticket #129](https://github.com/METIQ-Solutions/evcc-garmin/issues/129)<br>Added support for the newly released Fenix 8 Pro, Forerunner 970, and Venu 4 models. [ticket #131](https://github.com/METIQ-Solutions/evcc-garmin/issues/131)<br>Updated to Garmin Connect IQ SDK 8.4.1. [ticket #130](https://github.com/METIQ-Solutions/evcc-garmin/issues/130)
 | **v1.4.3** | Added support for the newly released Venu X1 [ticket #128](https://github.com/METIQ-Solutions/evcc-garmin/issues/128)<br>Updated to handle an upcoming breaking change in the evcc REST API [ticket #127](https://github.com/METIQ-Solutions/evcc-garmin/issues/127)

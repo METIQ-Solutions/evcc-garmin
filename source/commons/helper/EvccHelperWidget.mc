@@ -66,17 +66,79 @@ class EvccHelperWidget {
         // The text area will be in the square fitting into
         // the round watch face
         var width = dc.getWidth() / Math.sqrt( 2 );
-        new WatchUi.TextArea( {
-                :text => EvccHelperUI.getErrorMessage( ex ),
-                :color => EvccColors.ERROR,
-                :backgroundColor => EvccColors.BACKGROUND,
-                :font => EvccResources.getGarminFonts(),
-                :locX => WatchUi.LAYOUT_HALIGN_CENTER,
-                :locY => WatchUi.LAYOUT_VALIGN_CENTER,
-                :justification => Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER,
-                :width => width,
-                :height => width 
-            } ).draw( dc );
+        // WatchUi.TextArea is only available from CIQ 3.1. Some vivoactive3
+        // part numbers still run CIQ 3.0, so fall back to drawing the text
+        // manually there.
+        if( WatchUi has :TextArea ) {
+            new WatchUi.TextArea( {
+                    :text => EvccHelperUI.getErrorMessage( ex ),
+                    :color => EvccColors.ERROR,
+                    :backgroundColor => EvccColors.BACKGROUND,
+                    :font => EvccResources.getGarminFonts(),
+                    :locX => WatchUi.LAYOUT_HALIGN_CENTER,
+                    :locY => WatchUi.LAYOUT_VALIGN_CENTER,
+                    :justification => Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER,
+                    :width => width,
+                    :height => width 
+                } ).draw( dc );
+        } else {
+            drawWrappedText( EvccHelperUI.getErrorMessage( ex ), dc, width );
+        }
+    }
+
+    // Draws text centered on the display, wrapping it at spaces (or hard
+    // breaking words that do not fit). Used where WatchUi.TextArea is not
+    // available, i.e. on devices with CIQ < 3.1.
+    private static function drawWrappedText( text as String, dc as Dc, width as Numeric ) as Void {
+        var font = Graphics.FONT_XTINY;
+        var fontHeight = dc.getFontHeight( font );
+        var lines = [] as Array<String>;
+        var textLength = text.length();
+        var start = 0;
+
+        while( start < textLength ) {
+            var end = start;
+            var current = "";
+            while( end < textLength ) {
+                current = text.substring( end, end + 1 ) as String;
+                if( current.equals( "\n" ) || dc.getTextWidthInPixels( text.substring( start, end + 1 ) as String, font ) > width ) {
+                    break;
+                }
+                end++;
+            }
+
+            if( end < textLength && current.equals( "\n" ) ) {
+                lines.add( text.substring( start, end ) as String );
+                start = end + 1;
+            } else if( end < textLength ) {
+                // Break at the last space that fits, otherwise hard break
+                var lineEnd = end;
+                for( var i = end; i > start; i-- ) {
+                    if( ( text.substring( i - 1, i ) as String ).equals( " " ) ) {
+                        lineEnd = i - 1;
+                        break;
+                    }
+                }
+                if( lineEnd < end ) {
+                    lines.add( text.substring( start, lineEnd ) as String );
+                    start = lineEnd + 1;
+                } else {
+                    // Ensure progress even if a single character is too wide
+                    var hardEnd = end > start ? end : start + 1;
+                    lines.add( text.substring( start, hardEnd ) as String );
+                    start = hardEnd;
+                }
+            } else {
+                lines.add( text.substring( start, end ) as String );
+                start = end;
+            }
+        }
+
+        dc.setColor( EvccColors.ERROR, Graphics.COLOR_TRANSPARENT );
+        var y = ( dc.getHeight() - lines.size() * fontHeight ) / 2 + fontHeight / 2;
+        for( var i = 0; i < lines.size(); i++ ) {
+            dc.drawText( dc.getWidth() / 2, y + i * fontHeight, font, lines[i], Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER );
+        }
     }
 
     /*

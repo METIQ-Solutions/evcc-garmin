@@ -5,14 +5,16 @@ import Toybox.Time.Gregorian;
 import Toybox.Math;
 import Toybox.Graphics;
 import Toybox.WatchUi;
-import Toybox.Application;
 
 // UI helper is available in glance and foreground scope
 (:glance) 
 class EvccHelperUI {
     
     static function getVersion() as String {
-        return Application.loadResource( Rez.Strings.AppVersion ) as String;
+        // WatchUi.loadResource is used instead of Application.loadResource
+        // because the latter is only available from CIQ 3.1 and some
+        // vivoactive3 part numbers still run CIQ 3.0
+        return WatchUi.loadResource( Rez.Strings.AppVersion ) as String;
     }
 
     // Format SoC of battery or vehicles

@@ -134,8 +134,12 @@ class EvccStateRequestBackground {
     // Receive the data from the web request
     // For some reason this function shows scope errors when compiling
     // with SDK >= 8.2. Therefore we disable the scope check.
+    // The signature must match the callback type expected by
+    // Communications.makeWebRequest, including ByteArray, which is passed
+    // for non-JSON response types. From SDK 9.3 onwards the type checker
+    // validates this strictly.
     (:typecheck([disableBackgroundCheck, disableGlanceCheck]))
-    public function onReceive( responseCode as Number, data as Dictionary<String,Object?> or String or PersistedContent.Iterator or Null ) as Void {
+    public function onReceive( responseCode as Number, data as Dictionary or ByteArray or String or PersistedContent.Iterator or Null ) as Void {
         // EvccHelperBase.debug("StateRequest: onReceive site=" + _siteIndex );
         _hasCurrentState = true;
         _error = false; _errorMessage = ""; _errorCode = "";

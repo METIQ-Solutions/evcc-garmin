@@ -29,9 +29,11 @@ typedef DbOptions as {
 // Defines all the possible values, needs to duplicate all types used in DbOptions
 typedef DbOptionValue as EvccDcInterface or EvccContainerBlock or WeakReference or TextJustification or Boolean or Numeric or ColorType or EvccFont or Null;
 
-// CIQ3 and before uses BitmapResource, CIQ4+ uses BitmapReference since bitmaps are 
-// stored in a separate graphics pool. We need to support both.
-typedef DbBitmap as BitmapResource or BitmapReference;
+// This legacy app only supports CIQ3 devices, which keep bitmaps in the app heap,
+// so WatchUi.loadResource returns a BitmapResource. On these devices the CIQ4+
+// BitmapReference type exists only as a stub without any methods, therefore it
+// must not be referenced (rejected by the type checker from SDK 9.3 onwards).
+typedef DbBitmap as BitmapResource;
 
 // This interface describes the capabilities needed from the Dc when
 // pre-rendering views. This way either a real Dc or the EvccDcStub
